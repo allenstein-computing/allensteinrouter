@@ -1,0 +1,146 @@
+[
+ {
+  "id": "T01",
+  "model": "or/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "role": "scout",
+  "secs": 55,
+  "exit": 0,
+  "chars": 61,
+  "file": "t01-or-nvidia-nemotron-3-nano-omni-30b-a3b-reasoning-free.md"
+ },
+ {
+  "id": "T02",
+  "model": "or/nvidia/nemotron-3.5-lightning:free",
+  "role": "scout",
+  "secs": 60,
+  "exit": 0,
+  "chars": 65,
+  "file": "t02-or-nvidia-nemotron-3.5-lightning-free.md"
+ },
+ {
+  "id": "T03",
+  "model": "kilo/stealth/glyph-cluster",
+  "role": "scout",
+  "secs": 77,
+  "exit": 0,
+  "chars": 209,
+  "file": "t03-kilo-stealth-glyph-cluster.md"
+ },
+ {
+  "id": "T04",
+  "model": "kilo/reflection/beam-contributor",
+  "role": "scout",
+  "secs": 55,
+  "exit": 0,
+  "chars": 512,
+  "file": "t04-kilo-reflection-beam-contributor.md"
+ },
+ {
+  "id": "T05",
+  "model": "or/liquid/lfm-3-1.7b:free",
+  "role": "scout",
+  "secs": 47,
+  "exit": 0,
+  "chars": 66,
+  "file": "t05-or-liquid-lfm-3-1.7b-free.md"
+ },
+ {
+  "id": "T06",
+  "model": "or/~recursive/flint-latest:free",
+  "role": "worker",
+  "secs": 135,
+  "exit": 0,
+  "chars": 140,
+  "file": "t06-or-~recursive-flint-latest-free.md"
+ },
+ {
+  "id": "T07",
+  "model": "or/recursive/flint-v1.1:free",
+  "role": "worker",
+  "secs": 210,
+  "exit": 0,
+  "chars": 219,
+  "file": "t07-or-recursive-flint-v1.1-free.md"
+ },
+ {
+  "id": "T08",
+  "model": "or/nvidia/nemotron-3.5-super-vl:free",
+  "role": "worker",
+  "secs": 64,
+  "exit": 0,
+  "chars": 306,
+  "file": "t08-or-nvidia-nemotron-3.5-super-vl-free.md"
+ },
+ {
+  "id": "T09",
+  "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
+  "role": "worker",
+  "secs": 105,
+  "exit": 0,
+  "chars": 496,
+  "file": "t09-kilo-nvidia-nemotron-3.5-super-vl-free.md"
+ },
+ {
+  "id": "T10",
+  "model": "orca/tencent/hy4-preview-free",
+  "role": "worker",
+  "secs": 36,
+  "exit": 0,
+  "chars": 740,
+  "file": "t10-orca-tencent-hy4-preview-free.md"
+ },
+ {
+  "id": "T11",
+  "model": "kilo/nvidia/nemotron-3.5-lightning:free",
+  "role": "worker",
+  "secs": 66,
+  "exit": 0,
+  "chars": 131,
+  "file": "t11-kilo-nvidia-nemotron-3.5-lightning-free.md"
+ },
+ {
+  "id": "T12",
+  "model": "or/nvidia/nemotron-3-ultra-550b-a55b:free",
+  "role": "deep",
+  "secs": 71,
+  "exit": 0,
+  "chars": 1908,
+  "file": "t12-or-nvidia-nemotron-3-ultra-550b-a55b-free.md"
+ },
+ {
+  "id": "T13",
+  "model": "or/meta/muse-ember-1.1:free",
+  "role": "deep",
+  "secs": 54,
+  "exit": 0,
+  "chars": 3281,
+  "file": "t13-or-meta-muse-ember-1.1-free.md"
+ },
+ {
+  "id": "T14",
+  "model": "kilo/recursive/flint-v1.1:free",
+  "role": "deep",
+  "secs": 137,
+  "exit": 0,
+  "chars": 140,
+  "file": "t14-kilo-recursive-flint-v1.1-free.md"
+ },
+ {
+  "id": "T15",
+  "model": "or/openrouter/free",
+  "role": "fallback",
+  "secs": 36,
+  "exit": 0,
+  "chars": 151,
+  "file": "t15-or-openrouter-free.md"
+ },
+ {
+  "id": "T16",
+  "model": "kilo/openrouter/free",
+  "role": "fallback",
+  "secs": 96,
+  "exit": 0,
+  "chars": 213,
+  "file": "t16-kilo-openrouter-free.md"
+ }
+]

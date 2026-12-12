@@ -5,7 +5,8 @@ Jeden endpoint OpenAI-compatible (http://127.0.0.1:4010/v1) dla modeli z:
   or/    OpenRouter free (lista dynamiczna po cenie 0, klucz przez `omp token`)
   kilo/  Kilo Gateway anonimowo (lista statyczna 11)
   orca/  OrcaRouter (klucz z sekcji orcarouter w ~/.omp/agent/models.yml)
-  uno/   UnoRouter (lista dynamiczna :free, klucz z env UNOROUTER_API_KEY)
+  uno/   UnoRouter (lista dynamiczna :free, filtr czatowy; czat wymaga klucza z env UNOROUTER_API_KEY)
+  any/   AnyRouter (lista dynamiczna zero-price czatowa; czat wymaga klucza z env ANYROUTER_API_KEY)
   r9/    lokalny 9Router 127.0.0.1:20128 (lista statyczna 29)
 
 Bind wyłącznie loopback. Opcjonalny klucz inbound: env NASZ_ROUTER_KEY.
@@ -13,6 +14,7 @@ Stdlib only. Sekrety nie są wypisywane ani logowane.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -126,6 +128,21 @@ def openrouter_models():
     return sorted(out)
 
 
+_IMG_SUB = ("image", "embed", "flux", "sdxl", "pony", "anime", "animerge",
+            "dreamshaper", "deliberate", "juggernaut", "absolutereality",
+            "albedo", "amponyx", "fustercluck", "cyberrealistic", "realvis",
+            "anything", "txt2img", "diffusion", "imagen", "wifu", "photography",
+            "majicmix", "dall")
+_IMG_TOK = {"xl", "sd", "epi"}
+
+
+def _chat_like(mid):
+    low = mid.lower()
+    if any(s in low for s in _IMG_SUB):
+        return False
+    return not (set(re.split(r"[^a-z0-9]+", low)) & _IMG_TOK)
+
+
 def uno_models():
     data = http_get_json("https://api.unorouter.com/v1/models",
                          os.environ.get("UNOROUTER_API_KEY") or None)
@@ -134,10 +151,33 @@ def uno_models():
     for m in data.get("data", []):
         mid = m.get("id", "")
         types = set(m.get("supported_endpoint_types") or [])
-        if not mid or types & bad or "image" in mid or "embed" in mid:
+        if not mid or types & bad or not _chat_like(mid):
             continue
         if ":free" in mid or zero_price(m):
             out.append(mid)
+    return sorted(out)
+
+
+def anyrouter_models():
+    data = http_get_json("https://anyrouter.dev/api/v1/models",
+                         os.environ.get("ANYROUTER_API_KEY") or None)
+    out = []
+    for m in data.get("data", []):
+        mid = m.get("id", "")
+        if not mid:
+            continue
+        mod = (m.get("architecture") or {}).get("modality", "")
+        if mod and not mod.endswith("->text"):
+            continue
+        if m.get("category", "") in ("embedding", "image", "audio"):
+            continue
+        p = m.get("pricing") or {}
+        try:
+            if float(p.get("prompt", 1)) != 0 or float(p.get("completion", 1)) != 0:
+                continue
+        except (TypeError, ValueError):
+            continue
+        out.append(mid)
     return sorted(out)
 
 
@@ -171,6 +211,8 @@ def upstream_key(prefix):
         return _keys["orca"]
     if prefix == "uno":
         return os.environ.get("UNOROUTER_API_KEY") or None
+    if prefix == "any":
+        return os.environ.get("ANYROUTER_API_KEY") or None
     return None
 
 
@@ -180,6 +222,7 @@ def upstreams():
         "kilo": ("https://ai-gateway.kilo.ai/api/v1", KILO_MODELS),
         "orca": ("https://api.orcarouter.ai/v1", ORCA_MODELS),
         "uno": ("https://api.unorouter.com/v1", dynamic_models("uno", uno_models)),
+        "any": ("https://anyrouter.dev/api/v1", dynamic_models("any", anyrouter_models)),
         "r9": (os.environ.get("NINE_ROUTER_BASE", "http://127.0.0.1:20128/v1"), R9_MODELS),
     }
     if os.environ.get("ALLENSTEIN_NO_R9"):

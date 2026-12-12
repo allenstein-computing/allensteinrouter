@@ -17,7 +17,8 @@ Model names are prefixed by upstream:
 | `or/`     | OpenRouter (`:free` models, dynamic list)     | key via `omp token` or env |
 | `kilo/`   | Kilo Gateway (anonymous, static list)         | no key required |
 | `orca/`   | OrcaRouter                                    | free lane, rate-limited |
-| `uno/`    | UnoRouter (`:free` models, dynamic list)      | key optional |
+| `uno/`    | UnoRouter (`:free` models, chat-filtered)     | list anonymous; chat needs a free key |
+| `any/`    | AnyRouter (zero-price chat models, dynamic)   | list anonymous; chat needs a key |
 | `r9/`     | local 9Router on `127.0.0.1:20128`            | your own local instance |
 
 `GET /v1/models` lists every model across all upstreams with its prefix.
@@ -46,6 +47,7 @@ and pick models such as `or/meta/muse-ember-1.1:free`,
 | `UNOROUTER_API_KEY`   | no       | UnoRouter key (anonymous access may work). |
 | `ALLENSTEIN_ORCA_API_KEY` | no   | OrcaRouter key. Overrides the `models.yml` lookup below. |
 | `ALLENSTEIN_NO_R9`    | no       | Set to disable the local 9Router upstream (server installs). |
+| `ANYROUTER_API_KEY`   | no       | AnyRouter key for `any/` chat calls. |
 | `NASZ_ROUTER_KEY`     | no       | Optional inbound key clients must send as `Authorization: Bearer …`. Off by default. |
 | `NASZ_PORT`           | no       | Listen port. Default `4010`. |
 

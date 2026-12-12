@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.log
+*.err
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.yml
+*.local.yaml
+models.yml
+config.local.*
+.DS_Store
+.venv/
+venv/

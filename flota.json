@@ -1,0 +1,56 @@
+{
+  "fleet": "allensteinrouter",
+  "purpose": "praca nad allensteincomputing (org GitHub + serwisy)",
+  "ping_source": "ping-results.json",
+  "ping_date": "2026-12-13",
+  "roles": {
+    "scout": [
+      {"selector": "allensteinrouter/or/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "ping_ms": 10372},
+      {"selector": "allensteinrouter/or/nvidia/nemotron-3.5-lightning:free", "ping_ms": 11200},
+      {"selector": "allensteinrouter/kilo/stealth/glyph-cluster", "ping_ms": 11643},
+      {"selector": "allensteinrouter/kilo/reflection/beam-contributor", "ping_ms": 12957},
+      {"selector": "allensteinrouter/or/liquid/lfm-3-1.7b:free", "ping_ms": 13412}
+    ],
+    "worker": [
+      {"selector": "allensteinrouter/or/~recursive/flint-latest:free", "ping_ms": 11453},
+      {"selector": "allensteinrouter/or/recursive/flint-v1.1:free", "ping_ms": 11890},
+      {"selector": "allensteinrouter/or/nvidia/nemotron-3.5-super-vl:free", "ping_ms": 15970},
+      {"selector": "allensteinrouter/kilo/nvidia/nemotron-3.5-super-vl:free", "ping_ms": 16720},
+      {"selector": "allensteinrouter/orca/tencent/hy4-preview-free", "ping_ms": 16997},
+      {"selector": "allensteinrouter/kilo/nvidia/nemotron-3.5-lightning:free", "ping_ms": 19654},
+      {"selector": "allensteinrouter/or/scaledown/toolcall:free", "ping_ms": null, "note": "wymaga tools array; omp wysyla tools"}
+    ],
+    "deep": [
+      {"selector": "allensteinrouter/or/nvidia/nemotron-3-ultra-550b-a55b:free", "ping_ms": 24454},
+      {"selector": "allensteinrouter/or/meta/muse-ember-1.1:free", "ping_ms": 26955},
+      {"selector": "allensteinrouter/kilo/recursive/flint-v1.1:free", "ping_ms": 39110}
+    ],
+    "fallback": [
+      {"selector": "allensteinrouter/or/openrouter/free", "ping_ms": 10592},
+      {"selector": "allensteinrouter/kilo/openrouter/free", "ping_ms": 32644}
+    ]
+  },
+  "reserve_limit_retry": [
+    "allensteinrouter/or/google/gemma-4-26b-a4b-it:free",
+    "allensteinrouter/or/google/gemma-4-31b-it:free",
+    "allensteinrouter/orca/z-ai/glm-5.3-flash-free",
+    "allensteinrouter/orca/deepseek/deepseek-v4-flash-free",
+    "allensteinrouter/orca/deepseek/deepseek-v4.1-flash-free",
+    "allensteinrouter/orca/tencent/hy3-free",
+    "allensteinrouter/orca/orcarouter/free",
+    "allensteinrouter/orca/orcarouter/fusion",
+    "allensteinrouter/orca/orcarouter/fusion-flash",
+    "allensteinrouter/orca/orcarouter/fusion-mini"
+  ],
+  "key_gated": {
+    "uno_count": 87,
+    "unlock": "UNOROUTER_API_KEY w env procesu routera + restart uslugi; darmowy klucz: unorouter.com"
+  },
+  "timeout_retry": [
+    "allensteinrouter/kilo/kilo-auto/free",
+    "allensteinrouter/kilo/meta/muse-ember-1.1:free",
+    "allensteinrouter/kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "allensteinrouter/kilo/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "allensteinrouter/kilo/scaledown/toolcall:free"
+  ]
+}
